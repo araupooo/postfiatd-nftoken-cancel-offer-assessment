@@ -1,0 +1,60 @@
+$ git clone <repo> && cd <repo>
+$ sha256sum -c evidence/SHA256SUMS
+report.md: OK
+README.md: OK
+harness/nftcanceloffer.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+$ bash run_all.sh
+report.md: OK
+README.md: OK
+harness/nftcanceloffer.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+case=empty-list result=temMALFORMED expected=temMALFORMED status=PASS
+case=one-offer result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=max-500 result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=over-max-501 result=temMALFORMED expected=temMALFORMED status=PASS
+case=duplicate-ids result=temMALFORMED expected=temMALFORMED status=PASS
+case=unsorted-unique result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=owner-cancel result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=dest-cancel result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=anyone-cancel-expired result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=stranger-cancel-live result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=missing-offer-skipped result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=non-offer-object result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=mixed-one-bad-fails-all result=tecNO_PERMISSION expected=tecNO_PERMISSION status=PASS
+case=mixed-all-ok result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=apply-deletes-existing result=(2, 'tesSUCCESS') expected=(2, 'tesSUCCESS') status=PASS
+case=apply-none-exist result=(0, 'tesSUCCESS') expected=(0, 'tesSUCCESS') status=PASS
+case=resource-exhaustion-500-batch result=(500, 'tesSUCCESS') expected=(500, 'tesSUCCESS') status=PASS
+case=resource-exhaustion-batches-10000 result=20 expected=20 status=PASS
+case=account-deletion-owner-gone-expired-cleanup result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=account-deletion-offer-consumed result=tesSUCCESS expected=tesSUCCESS status=PASS
+case=max-cancel-count-value result=500 expected=500 status=PASS
+case=manifest-report.md result=a7a04d485cb9ad36fa7062c1a15d87ac06323a8909660093a6087b73ed104a0d expected=a7a04d485cb9ad36fa7062c1a15d87ac06323a8909660093a6087b73ed104a0d status=PASS
+case=manifest-README.md result=929960efa20a80c27ef48ded21ff9b1a23afa9929533b03b20471cf8d2c35df8 expected=929960efa20a80c27ef48ded21ff9b1a23afa9929533b03b20471cf8d2c35df8 status=PASS
+case=manifest-tamper-detected result=True expected=True status=PASS
+manifest-tamper recorded=a7a04d485cb9ad36fa7062c1a15d87ac06323a8909660093a6087b73ed104a0d actual=19b695558e9b51a6dc475f6f0cf4d339089ae9a4d98fc17522efe203b5cfec36
+cases=24 passed=24
+harness=PASS
+report.md: OK
+README.md: OK
+harness/nftcanceloffer.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+exit=0
+$ tamper-abort check (same commands as CI tamper-abort job)
+report.md: FAILED
+README.md: OK
+harness/nftcanceloffer.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+sha256sum: WARNING: 1 computed checksum did NOT match
+ABORT before regeneration: manifest verification failed as expected
+report.md: OK
+README.md: OK
+harness/nftcanceloffer.py: OK
+evidence/harness.log: OK
+evidence/transcript.txt: OK
+manifest restored and verified OK
